@@ -36,6 +36,15 @@ export interface CardButton {
 export interface CardSecret {
   /** The field's placeholder: "sudo password". */
   readonly label: string;
+  /**
+   * `one-time-code`: a code a site sent him (SMS, email, an app), drawn as a code field (digits, the phone's autofill)
+   * and taken from his phone too; a password (sudo's) is taken only from the host's own page. Default `password`.
+   */
+  readonly kind?: "password" | "one-time-code";
+  /** A one-time code's length when known: the field sends itself once that many characters are typed. */
+  readonly length?: number;
+  /** When the field stops being taken (epoch ms), counted down beside it. */
+  readonly expiresAt?: number;
 }
 
 /** One step of a row's rail. */
